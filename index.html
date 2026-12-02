@@ -2,155 +2,942 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6366f1">
 <title>Objectif Kiné</title>
 <style>
-:root{--accent:#6366f1;--bg:#f6f7fb;--card:#fff;--text:#202534;--muted:#69707d;--line:#e4e6ee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;padding:18px 22px}.topline{display:flex;justify-content:space-between;gap:15px;align-items:center}.top h1{margin:0;font-size:23px}.muted{color:var(--muted);font-size:13px}
-nav{display:flex;gap:7px;overflow:auto;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:9}nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:650}nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-main{max-width:1250px;margin:auto;padding:22px 18px 60px}.tab{display:none}.tab.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 16px #2224 0.03}.card h2,.card h3{margin-top:0}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.field{min-width:150px;flex:1}.field.small{min-width:100px;flex:0 1 130px}label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}input,select,textarea{width:100%;border:1px solid #d9dce6;border-radius:9px;padding:8px;background:#fff;color:var(--text)}textarea{min-height:75px;resize:vertical}.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-weight:650}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.danger{color:#b33d3d}.list{display:grid;gap:10px;margin-top:14px}.item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}.itemhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:750;margin:0 4px 5px 0}.event{padding:7px 9px;border-radius:9px;font-size:12px;margin-top:5px;border-left:4px solid var(--accent)}.stage{border-left-color:#2b9a67;background:#eaf8f0}.cours{border-left-color:#6267d9;background:#eef0ff}.exam{border-left-color:#c88431;background:#fff2df}.review{border-left-color:#9567c8;background:#f4effb}.fixed{opacity:.94}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.num{font-size:27px;font-weight:800}.progress{height:10px;background:#eceef4;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:var(--accent)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:110px}.day b{font-size:12px}.empty{opacity:.45}.checkbox{display:flex;align-items:center;gap:7px;font-size:13px;margin:6px 0}.checkbox input{width:auto}.mastery{height:8px;background:#eceef4;border-radius:9px;overflow:hidden}.mastery i{display:block;height:100%;background:var(--accent)}.tree{border-left:2px solid #e7e8ef;padding-left:13px;margin:8px 0 8px 7px}.tree .item{margin:8px 0}.color{width:48px;height:40px;padding:3px}.small{font-size:12px}.success{color:#208458}.warning{color:#a76b00}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.hint{background:#f0f1f7;border-radius:10px;padding:10px;font-size:12px;color:#5e6471}
-@media(max-width:750px){.calendar{grid-template-columns:repeat(2,1fr)}nav{top:72px}.day{min-height:90px}}
+:root{--accent:#6366f1;--bg:#f6f7fb;--card:#fff;--text:#1a1f2e;--muted:#6b7280;--line:#e4e6ee;--ok:#059669;--warn:#d97706;--danger:#dc2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;padding:12px 16px}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{margin:0;font-size:18px}
+.muted{color:var(--muted);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:62px;z-index:19;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:600;font-size:14px}
+nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1250px;margin:auto;padding:16px 12px 80px}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2,.card h3{margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.field{flex:1;min-width:130px}
+.field.sm{flex:0 1 130px;min-width:100px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid #d5d9e3;border-radius:9px;padding:9px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-weight:600;font-size:14px}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.danger{color:var(--danger);border-color:#f3c1c1}
+.btn.small{padding:5px 9px;font-size:12px}
+.hint{background:#eef1f8;border-radius:10px;padding:10px;font-size:13px;color:#4b5563;margin:8px 0}
+.list{display:grid;gap:8px;margin-top:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px}
+.itemhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;margin:0 4px 4px 0}
+.progress{height:8px;background:#eceef4;border-radius:99px;overflow:hidden;margin-top:4px}
+.progress>div{height:100%;background:var(--accent);transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.num{font-size:22px;font-weight:800}
+/* timeline */
+.datebar{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
+.datebar::-webkit-scrollbar{display:none}
+.datebar button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:600}
+.datebar button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.timeline{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tlhead{display:flex;justify-content:space-between;padding:10px 14px;background:#fafbfe;border-bottom:1px solid var(--line);font-weight:700}
+.hour{display:grid;grid-template-columns:54px 1fr;border-bottom:1px solid #eef0f4;min-height:44px}
+.hourlabel{font-size:11px;color:var(--muted);padding:10px 8px;text-align:right;background:#fafbfe}
+.hourslots{padding:4px 6px;display:flex;flex-direction:column;gap:4px}
+.slot{padding:6px 9px;border-radius:8px;font-size:12.5px;background:#f1f2f8;display:flex;align-items:center;gap:6px}
+.slot.stage{background:#dcf5e6}.slot.cours{background:#e3e6ff}.slot.exam{background:#ffefd6}
+.slot.review{background:#f0e5fb}.slot.train{background:#f0e5fb}.slot.scooter{background:#dcf5e6}
+.slot.meal{background:#fff0db}
+.slotTime{font-weight:700;font-size:11.5px;color:#4b5563}
+.slotIcon{font-size:15px}
+/* tree */
+.tree{border-left:2px solid #e7e8ef;padding-left:10px;margin:6px 0 6px 4px}
+details.node{border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin:6px 0;background:#fff}
+details.node>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:600}
+details.node>summary::-webkit-details-marker{display:none}
+details.node>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .15s;font-size:12px;color:var(--muted)}
+details.node[open]>summary::before{transform:rotate(90deg)}
+.nodename{display:flex;align-items:center;gap:7px;flex:1;min-width:0}
+.dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.nodebody{padding-top:9px;margin-top:9px;border-top:1px dashed var(--line)}
+.mbar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mbar input[type=range]{flex:1;padding:0;height:6px;border:0;background:transparent}
+.mval{font-size:12px;color:var(--muted);min-width:42px;text-align:right;font-weight:700}
+.checkbox{display:flex;align-items:center;gap:7px;font-size:13px;margin:5px 0}
+.checkbox input{width:auto;flex-shrink:0}
+.iconbtn{border:0;background:transparent;padding:4px;font-size:16px;line-height:1}
+.badge8{font-size:11px;font-weight:800;background:#f1f2f8;padding:2px 7px;border-radius:99px;color:#4b5563}
+.badge8.full{background:#dcf5e6;color:#056c3f}
+/* toast */
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1a1f2e;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:100}
+#toast.show{opacity:1}
+@media(max-width:640px){
+  .top h1{font-size:16px}
+  nav{top:58px}
+  main{padding:12px 10px 80px}
+  .hour{grid-template-columns:46px 1fr}
+  .hourlabel{font-size:10px;padding:8px 5px}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="topline"><div><h1>🎓 Objectif Kiné</h1><div class="muted">3 décembre 2026 → 31 janvier 2027 · données enregistrées dans ton navigateur</div></div><div><button class="btn" onclick="exportData()">Exporter</button> <button class="btn" onclick="document.getElementById('importFile').click()">Importer</button><input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)"></div></div></header>
-<nav id="nav"></nav><main id="app"></main>
+<header class="top">
+  <div class="topline">
+    <div>
+      <h1>🎓 Objectif Kiné</h1>
+      <div class="muted">3 déc. 2026 → 31 janv. 2027 · sauvegarde locale (navigateur)</div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn small" onclick="exportData()">⬇️ Export</button>
+      <button class="btn small" onclick="document.getElementById('importFile').click()">⬆️ Import</button>
+      <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="toast"></div>
 <script>
-const START='2026-12-03', END='2027-01-31', STORAGE='objectif-kine-github-v2';
-const fixed=[
-{d:'2026-12-03',s:'08:15',e:'12:00',t:'Stage éduc',type:'stage',lock:true},
-{d:'2026-12-03',s:'13:00',e:'16:00',t:'Cours',type:'cours',lock:true},
-{d:'2026-12-04',s:'08:15',e:'15:45',t:'Stage éduc',type:'stage',lock:true},
-{d:'2026-12-07',s:'10:00',e:'12:30',t:'Cours',type:'cours',lock:true},
-{d:'2026-12-08',s:'08:15',e:'12:00',t:'Stage éduc',type:'stage',lock:true},
-{d:'2026-12-08',s:'15:40',e:'17:40',t:'Cours',type:'cours',lock:true},
-{d:'2026-12-10',s:'08:15',e:'12:00',t:'Stage éduc',type:'stage',lock:true},
-{d:'2026-12-10',s:'13:00',e:'16:00',t:'Cours',type:'cours',lock:true},
-{d:'2026-12-11',s:'08:15',e:'15:45',t:'Stage éduc',type:'stage',lock:true},
-{d:'2026-12-14',s:'08:15',e:'12:00',t:'Stage éduc',type:'stage',lock:true},
-{d:'2026-12-14',s:'13:30',e:'15:30',t:'Cours',type:'cours',lock:true},
-{d:'2026-12-14',s:'15:40',e:'17:40',t:'Cours',type:'cours',lock:true},
-{d:'2026-12-15',s:'15:40',e:'17:40',t:'Cours',type:'cours',lock:true},
-{d:'2026-12-17',s:'08:15',e:'12:00',t:'Stage éduc',type:'stage',lock:true},
-{d:'2026-12-17',s:'13:00',e:'16:00',t:'Cours',type:'cours',lock:true},
-{d:'2026-12-18',s:'08:15',e:'15:45',t:'Stage éduc',type:'stage',lock:true},
-{d:'2027-01-04',s:'08:00',e:'17:00',t:'EXAMEN ORTHO',type:'exam',lock:true},
-...['2027-01-06','2027-01-07','2027-01-08','2027-01-13','2027-01-14','2027-01-15','2027-01-20','2027-01-21','2027-01-22','2027-01-27','2027-01-28','2027-01-29'].map(d=>({d,s:'08:15',e:'15:45',t:'Stage éduc',type:'stage',lock:true}))
+// ============================================================
+// CONSTANTES
+// ============================================================
+const START='2026-12-03', END='2027-01-31', STORAGE='objectif-kine-v4';
+const MAX_REVIEWS=8;
+const INITIAL_STAGE_MIN_DEFAULT = 3*435 + 2*235 + 1*375; // 2150 = 35h50
+
+const FIXED = [
+  // Cours
+  {id:'c-2026-12-03', d:'2026-12-03', s:'13:00', e:'16:00', t:'Cours', type:'cours', lock:true},
+  {id:'c-2026-12-07', d:'2026-12-07', s:'10:00', e:'12:30', t:'Cours', type:'cours', lock:true},
+  {id:'c-2026-12-08', d:'2026-12-08', s:'15:40', e:'17:40', t:'Cours', type:'cours', lock:true},
+  {id:'c-2026-12-10', d:'2026-12-10', s:'13:00', e:'16:00', t:'Cours', type:'cours', lock:true},
+  {id:'c-2026-12-14a', d:'2026-12-14', s:'13:30', e:'15:30', t:'Cours', type:'cours', lock:true},
+  {id:'c-2026-12-14b', d:'2026-12-14', s:'15:40', e:'17:40', t:'Cours', type:'cours', lock:true},
+  {id:'c-2026-12-15', d:'2026-12-15', s:'15:40', e:'17:40', t:'Cours', type:'cours', lock:true},
+  {id:'c-2026-12-17', d:'2026-12-17', s:'13:00', e:'16:00', t:'Cours', type:'cours', lock:true},
+  // Examen
+  {id:'ex-2027-01-04', d:'2027-01-04', s:'08:00', e:'17:00', t:'Examen ortho', type:'exam', lock:true},
+  // Stage éduc déc
+  {id:'st-2026-12-03', d:'2026-12-03', s:'08:15', e:'12:00', t:'Stage éduc', type:'stage', lock:true},
+  {id:'st-2026-12-04', d:'2026-12-04', s:'08:15', e:'15:45', t:'Stage éduc', type:'stage', lock:true},
+  {id:'st-2026-12-08', d:'2026-12-08', s:'08:15', e:'12:00', t:'Stage éduc', type:'stage', lock:true},
+  {id:'st-2026-12-10', d:'2026-12-10', s:'08:15', e:'12:00', t:'Stage éduc', type:'stage', lock:true},
+  {id:'st-2026-12-11', d:'2026-12-11', s:'08:15', e:'15:45', t:'Stage éduc', type:'stage', lock:true},
+  {id:'st-2026-12-14', d:'2026-12-14', s:'08:15', e:'12:00', t:'Stage éduc', type:'stage', lock:true},
+  {id:'st-2026-12-17', d:'2026-12-17', s:'08:15', e:'12:00', t:'Stage éduc', type:'stage', lock:true},
+  {id:'st-2026-12-18', d:'2026-12-18', s:'08:15', e:'15:45', t:'Stage éduc', type:'stage', lock:true},
+  // Stage éduc janvier
+  ...[6,7,8,13,14,15,20,21,22,27,28,29].map(n=>({id:'st-2027-01-'+String(n).padStart(2,'0'), d:`2027-01-${String(n).padStart(2,'0')}`, s:'08:15', e:'15:45', t:'Stage éduc', type:'stage', lock:true}))
 ];
-// 35h50 déjà effectuées avant le 3 décembre.
-const INITIAL_DONE_STAGE_MIN=2150;
 
-const defaultState={
-extra:[],
-courseNames:{},
-courseTopics:{},
-courseMastery:{},
-reviews:{},
-categories:[
-{id:'cat-cours',name:'Cours',type:'cours',color:'#6366f1',parent:null},
-{id:'cat-ortho',name:'Kiné ortho',type:'cours',color:'#7c3aed',parent:'cat-cours'},
-{id:'cat-papal',name:'Papal',type:'cours',color:'#8b5cf6',parent:'cat-ortho'},
-{id:'cat-desmet',name:'Desmet',type:'cours',color:'#a855f7',parent:'cat-ortho'},
-{id:'cat-exam',name:'Examen final',type:'exam',color:'#d97706',parent:null},
-{id:'cat-memoire',name:'Mémoire',type:'memoire',color:'#0f766e',parent:null}
-],
-examTasks:[
-{id:'ex1',cat:'cat-exam',name:'Tous les bilans kiné, dans le bon ordre et adaptés au patient',done:false},
-{id:'ex2',cat:'cat-exam',name:'Déterminer les objectifs',done:false},
-{id:'ex3',cat:'cat-exam',name:'Déterminer le plan de traitement',done:false},
-{id:'ex4',cat:'cat-exam',name:'Montrer les exercices',done:false},
-{id:'ex5',cat:'cat-exam',name:'Expliquer les concepts',done:false},
-{id:'ex6',cat:'cat-exam',name:'Anatomie parfaitement',done:false},
-{id:'ex7',cat:'cat-exam',name:'Biomécanique parfaitement',done:false}
-],
-memoireTasks:[
-{id:'m1',cat:'cat-memoire',name:'Écrire la partie méthodologie',done:false},
-{id:'m2',cat:'cat-memoire',name:'Écrire la partie article',done:false},
-{id:'m3',cat:'cat-memoire',name:'Vérifier le contenu des articles',done:false}
-]
+const MEALS = {
+  matin: [
+    {id:'m1', name:'Porridge avoine banane', desc:"Flocons d'avoine + lait + banane + yaourt. 3-4 min au micro-ondes.", price:1.10},
+    {id:'m2', name:'Œufs brouillés + tartines', desc:'2 œufs + 2 tranches pain complet + fruit.', price:1.20},
+    {id:'m3', name:'Tartines fromage + fruit', desc:'2 tranches pain complet + fromage + pomme.', price:1.10},
+    {id:'m4', name:'Yaourt + granola + banane', desc:'Yaourt nature + granola + banane.', price:1.05},
+    {id:'m5', name:'Pain + jambon + fruit', desc:'Tartine pain complet + jambon + fruit.', price:1.20},
+    {id:'m6', name:'Porridge pomme cannelle', desc:'Avoine + lait + pomme râpée + cannelle.', price:0.80},
+    {id:'m7', name:'Pain + confiture + yaourt', desc:'2 tartines + confiture + yaourt.', price:0.90}
+  ],
+  soir: [
+    {id:'s1', name:'Pâtes poulet tomate', desc:'Pâtes + poulet + passata + carotte/oignon + herbes. 10 min prép.', price:2.70},
+    {id:'s2', name:'Omelette pommes de terre', desc:'2-3 œufs + pommes de terre précuites + oignon + salade.', price:1.75},
+    {id:'s3', name:'Lentilles curry', desc:'Lentilles + tomates + carottes + lait coco + curry. 10 min prép, mijoter 30 min.', price:1.60},
+    {id:'s4', name:'Riz poulet légumes', desc:'Riz + poulet + légumes surgelés + sauce soja.', price:2.45},
+    {id:'s5', name:'Chili haricots rouges', desc:'Haricots rouges + maïs + tomates + oignon + épices + riz.', price:1.75},
+    {id:'s6', name:'Croque jambon', desc:'Pain complet + jambon + fromage + tomate. Four/poêle 8-10 min.', price:1.70},
+    {id:'s7', name:'Bolognaise bœuf', desc:'Pâtes + bœuf haché + sauce tomate + carotte. 10 min prép.', price:2.60}
+  ]
 };
-let state=load(); function clone(x){return JSON.parse(JSON.stringify(x))}
-function load(){try{let x=JSON.parse(localStorage.getItem(STORAGE));return x?Object.assign(clone(defaultState),x):clone(defaultState)}catch(e){return clone(defaultState)}}
-function save(){localStorage.setItem(STORAGE,JSON.stringify(state))}
-function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function mins(s,e){let [h,m]=s.split(':').map(Number),[H,M]=e.split(':').map(Number);return H*60+M-h*60-m}
-function hh(n){return Math.floor(n/60)+'h'+String(n%60).padStart(2,'0')}
-function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'short',day:'2-digit',month:'2-digit'})}
-function dates(){let a=[];for(let d=new Date(START+'T12:00:00');d<=new Date(END+'T12:00:00');d.setDate(d.getDate()+1))a.push(d.toISOString().slice(0,10));return a}
-function all(){return fixed.concat(state.extra)}
-function events(d){return all().filter(x=>x.d===d).sort((a,b)=>a.s.localeCompare(b.s))}
-function tab(n){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id==='tab-'+n));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===n));render(n)}
-function navInit(){let t=[['agenda','Agenda'],['cours','Cours & J'],['stage','Stage'],['categories','Catégories'],['exam','Examen final'],['memoire','Mémoire']];document.getElementById('nav').innerHTML=t.map(([a,b])=>`<button data-tab="${a}" onclick="tab('${a}')">${b}</button>`).join('')}
-function base(){document.getElementById('app').innerHTML=['agenda','cours','stage','categories','exam','memoire'].map(x=>`<section class="tab" id="tab-${x}"></section>`).join('')}
-function render(n){({agenda,cours,stage,categories,exam,memoire}[n])()}
-function courseId(c,i){return c.id||(c.id='fixed-course-'+i)}
-function courseName(c,i){let id=courseId(c,i);return state.courseNames[id]||c.t}
-function categoryPath(id){let out=[],cur=state.categories.find(c=>c.id===id);while(cur){out.unshift(cur);cur=state.categories.find(c=>c.id===cur.parent)}return out}
-function categorySelect(type=''){return `<option value="">Sans catégorie</option>`+state.categories.filter(c=>!type||c.type===type||c.type==='cours').map(c=>`<option value="${c.id}">${esc(categoryPath(c.id).map(x=>x.name).join(' › '))}</option>`).join('')}
 
-function agenda(){
-let h='<h2>Agenda</h2><div class="hint">Les événements fournis sont verrouillés. Les révisions et les rappels train/trottinette sont générés automatiquement.</div><div class="calendar" style="margin-top:14px">';
-dates().forEach(d=>{let ev=events(d),rv=reviewEvents(d),rem=reminders(d);if(!ev.length&&!rv.length&&!rem.length)return;h+=`<div class="day"><b>${fmt(d)}</b>`;ev.forEach(x=>h+=`<div class="event ${x.type} ${x.lock?'fixed':''}"><b>${x.s}–${x.e}</b> ${esc(x.t)}</div>`);rv.forEach(x=>h+=`<div class="event review">🔁 ${esc(x.label)}</div>`);rem.forEach(x=>h+=`<div class="event ${x.kind}">🛴 ${esc(x.label)}</div>`);h+='</div>'});h+='</div>';document.getElementById('tab-agenda').innerHTML=h}
-function reminders(d){
-let out=[];let ev=events(d);
-ev.filter(x=>x.type==='cours').forEach(x=>{
-let before=new Date(`${x.d}T${x.s}:00`);before.setMinutes(before.getMinutes()-60);
-let after=new Date(`${x.d}T${x.e}:00`);after.setMinutes(after.getMinutes()+60);
-if(!ev.some(y=>y!==x&&y.type==='cours'&&y.d===x.d&&y.s<=x.e&&y.e>=x.s)){out.push({kind:'review',label:`${before.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})}–${x.s} · train = révision anat`});out.push({kind:'review',label:`${x.e}–${after.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})} · train = révision anat`})}
+// ============================================================
+// UTILITAIRES
+// ============================================================
+const $ = sel => document.querySelector(sel);
+const esc = x => String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toMin = hhmm => { const [h,m] = hhmm.split(':').map(Number); return h*60+m; };
+const fromMin = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const fmtMin = m => Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+const todayStr = () => new Date().toISOString().slice(0,10);
+const fmtDate = d => new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'short',day:'2-digit',month:'2-digit'});
+const fmtDateLong = d => new Date(d+'T12:00:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const allDates = () => { const a=[]; for(let d=new Date(START+'T12:00:00'); d<=new Date(END+'T12:00:00'); d.setDate(d.getDate()+1)) a.push(d.toISOString().slice(0,10)); return a; };
+const dayOffset = d => Math.round((new Date(d+'T12:00:00') - new Date(START+'T12:00:00'))/(1000*60*60*24));
+const toast = msg => { const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2200); };
+
+// ============================================================
+// ÉTAT
+// ============================================================
+const defaultState = () => ({
+  settings: { masteryScale: 10, initialStageMin: INITIAL_STAGE_MIN_DEFAULT },
+  categories: [
+    {id:'cat-cours', name:'Cours', type:'cours', color:'#6366f1', parent:null, notes:'', mastery:0, reviewCount:0, lastModified:Date.now()},
+    {id:'cat-ortho', name:'Kiné ortho', type:'cours', color:'#6366f1', parent:'cat-cours', notes:'', mastery:0, reviewCount:0, lastModified:Date.now()},
+    {id:'cat-papal', name:'Papal', type:'cours', color:'#8b5cf6', parent:'cat-ortho', notes:'', mastery:0, reviewCount:0, lastModified:Date.now()},
+    {id:'cat-desmet', name:'Desmet', type:'cours', color:'#a855f7', parent:'cat-ortho', notes:'', mastery:0, reviewCount:0, lastModified:Date.now()},
+    {id:'cat-exam', name:'Examen final (MSP)', type:'exam', color:'#d97706', parent:null, notes:'', mastery:0, reviewCount:0, lastModified:Date.now()},
+    {id:'cat-memoire', name:'Mémoire', type:'memoire', color:'#0f766e', parent:null, notes:'', mastery:0, reviewCount:0, lastModified:Date.now()}
+  ],
+  courseLinks: {},   // coursId -> leafId
+  courseNames: {},   // coursId -> custom name
+  reviews: {},       // coursId -> { next: 0..4 }
+  qcm: {},           // date -> count
+  stageExtra: [],    // [{id, date, s, e}]
+  mealChoices: {},   // date -> { matin: mealId, soir: mealId }
+  extraEvents: [],   // [{id, d, s, e, t, type:'review'}]
+  history: {}        // date -> { catId: {m, r} }  snapshots pour évolution
 });
-ev.filter(x=>x.type==='stage').forEach(x=>{let b=new Date(`${x.d}T${x.s}:00`);b.setMinutes(b.getMinutes()-30);let a=new Date(`${x.d}T${x.e}:00`);a.setMinutes(a.getMinutes()+30);out.push({kind:'stage',label:`${b.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})}–${x.s} · trottinette`});out.push({kind:'stage',label:`${x.e}–${a.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})} · trottinette`})});
-return out}
+
+let state = load();
+
+function load(){
+  try {
+    const raw = localStorage.getItem(STORAGE);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const base = defaultState();
+    // deep-ish merge
+    return {
+      ...base,
+      ...parsed,
+      settings: {...base.settings, ...(parsed.settings||{})},
+      categories: parsed.categories || base.categories
+    };
+  } catch(e){ return defaultState(); }
+}
+function save(){ localStorage.setItem(STORAGE, JSON.stringify(state)); }
+
+// ============================================================
+// CATÉGORIES — calcul maîtrise / révisions
+// ============================================================
+function getCat(id){ return state.categories.find(c=>c.id===id); }
+function childrenOf(id){ return state.categories.filter(c=>c.parent===id); }
+function isLeaf(id){ return childrenOf(id).length === 0; }
+function categoryPath(id){
+  const out=[]; let cur=getCat(id); const seen=new Set();
+  while(cur && !seen.has(cur.id)){ out.unshift(cur); seen.add(cur.id); cur = cur.parent ? getCat(cur.parent) : null; }
+  return out;
+}
+// Maîtrise : feuille = valeur stockée ; parent = min(enfants) SI tous > 0, sinon 0
+function computeMastery(id){
+  const cat = getCat(id);
+  if (!cat) return 0;
+  const ch = childrenOf(id);
+  if (!ch.length) return cat.mastery || 0;
+  const vals = ch.map(c => computeMastery(c.id));
+  if (vals.some(v => v === 0)) return 0;
+  return Math.min(...vals);
+}
+// Révisions : feuille = reviewCount ; parent = min(enfants)
+function computeReview(id){
+  const cat = getCat(id);
+  if (!cat) return 0;
+  const ch = childrenOf(id);
+  if (!ch.length) return cat.reviewCount || 0;
+  return Math.min(...ch.map(c => computeReview(c.id)));
+}
+// Snapshot pour évolution : on note les feuilles
+function logHistory(){
+  const today = todayStr();
+  if (!state.history[today]) state.history[today] = {};
+  state.categories.forEach(c => {
+    if (isLeaf(c.id)) {
+      state.history[today][c.id] = { m: c.mastery || 0, r: c.reviewCount || 0 };
+    }
+  });
+}
+function saveCat(){ logHistory(); save(); }
+
+// ============================================================
+// ÉVÉNEMENTS / PLANNING
+// ============================================================
+function allEvents(){
+  const extra = state.extraEvents.map(e => ({...e, lock:false}));
+  const stageExtra = state.stageExtra.map(e => ({id:e.id, d:e.date, s:e.s, e:e.e, t:'Stage éduc', type:'stage', lock:false}));
+  return FIXED.concat(extra, stageExtra);
+}
+function eventsOf(d){ return allEvents().filter(x=>x.d===d).sort((a,b)=>toMin(a.s)-toMin(b.s)); }
+function coursOnDay(d){ return eventsOf(d).filter(x=>x.type==='cours'); }
+function stageOfDay(d){ return eventsOf(d).filter(x=>x.type==='stage'); }
+
+// J+1, J+3, J+5, J+14
+const J_OFFSETS = [1,3,5,14];
 function reviewEvents(d){
-let out=[];Object.entries(state.reviews).forEach(([id,v])=>{if(!v||v.next>=4)return;let c=all().find((x,i)=>courseId(x,i)===id);if(!c)return;let target=new Date(c.d+'T12:00:00');target.setDate(target.getDate()+[1,3,5,14][v.next]);if(target.toISOString().slice(0,10)===d)out.push({label:`${courseName(c,all().indexOf(c))} · J+${[1,3,5,14][v.next]}`})});return out}
+  const out = [];
+  FIXED.filter(x=>x.type==='cours').forEach(c => {
+    const r = state.reviews[c.id]; if (!r) return;
+    if (r.next >= 4) return;
+    const target = new Date(c.d+'T12:00:00');
+    target.setDate(target.getDate() + J_OFFSETS[r.next]);
+    if (target.toISOString().slice(0,10) === d) {
+      out.push({ label: `${state.courseNames[c.id]||'Cours'} · J+${J_OFFSETS[r.next]}`, coursId: c.id, step: r.next });
+    }
+  });
+  return out;
+}
 
+// Rappels : train avant/après cours (sauf cours enchaînés) ; trottinette avant/après stage
+function reminders(d){
+  const out = [];
+  const evts = eventsOf(d);
+  const cours = evts.filter(x=>x.type==='cours');
+
+  cours.forEach(c => {
+    const beforeAdjacent = cours.some(o => o.id !== c.id && toMin(o.e) <= toMin(c.s) && (toMin(c.s) - toMin(o.e)) < 60);
+    const afterAdjacent  = cours.some(o => o.id !== c.id && toMin(o.s) >= toMin(c.e) && (toMin(o.s) - toMin(c.e)) < 60);
+    if (!beforeAdjacent) {
+      const t = toMin(c.s) - 60;
+      if (t >= 7*60) out.push({ type:'train', icon:'🚆', time:fromMin(t), end:fromMin(toMin(c.s)) });
+    }
+    if (!afterAdjacent) {
+      const t = toMin(c.e) + 60;
+      out.push({ type:'train', icon:'🚆', time:fromMin(toMin(c.e)), end:fromMin(t) });
+    }
+  });
+
+  evts.filter(x=>x.type==='stage').forEach(s => {
+    out.push({ type:'scooter', icon:'🛴', time:fromMin(toMin(s.s)-30), end:s.s });
+    out.push({ type:'scooter', icon:'🛴', time:s.e, end:fromMin(toMin(s.e)+30) });
+  });
+
+  return out;
+}
+
+// ============================================================
+// REPAS
+// ============================================================
+function defaultMealFor(date, slot){
+  const i = dayOffset(date);
+  const list = MEALS[slot];
+  return list[Math.abs(i + (slot==='soir'?3:0)) % list.length].id;
+}
+function mealFor(date, slot){
+  const c = state.mealChoices[date];
+  if (c && c[slot]) return c[slot];
+  return defaultMealFor(date, slot);
+}
+function mealData(date, slot){ return MEALS[slot].find(m => m.id === mealFor(date, slot)); }
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const TABS = [
+  ['journee', '📅 Journée'],
+  ['cours', '🏫 Cours & J'],
+  ['stage', '🛴 Stage'],
+  ['categories', '🌳 Catégories'],
+  ['qcm', '🧠 QCM anat'],
+  ['repas', '🍽️ Repas'],
+  ['reglages', '⚙️ Réglages']
+];
+function navInit(){
+  $('#nav').innerHTML = TABS.map(([id,label]) => `<button data-tab="${id}" onclick="tab('${id}')">${label}</button>`).join('');
+}
+function tabsInit(){
+  $('#app').innerHTML = TABS.map(([id]) => `<section class="tab" id="tab-${id}"></section>`).join('');
+}
+function tab(name){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.id==='tab-'+name));
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active', x.dataset.tab===name));
+  ({journee, cours, stage, categories, qcm, repas, reglages}[name])();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ============================================================
+// VUE JOURNÉE
+// ============================================================
+let currentDay = (() => {
+  const t = todayStr();
+  return t >= START && t <= END ? t : START;
+})();
+
+function journee(){
+  const dates = allDates();
+  let h = `<h2>Journée</h2>`;
+  h += `<div class="datebar">${dates.map(d=>`<button class="${d===currentDay?'active':''}" onclick="setDay('${d}')">${fmtDate(d)}</button>`).join('')}</div>`;
+  h += timelineHTML(currentDay);
+  $('#tab-journee').innerHTML = h;
+  setTimeout(() => { const el = document.querySelector(`.datebar button.active`); if (el) el.scrollIntoView({inline:'center', block:'nearest'}); }, 10);
+}
+function setDay(d){ currentDay = d; journee(); }
+
+function timelineHTML(d){
+  const evts = eventsOf(d);
+  const revs = reviewEvents(d);
+  const rems = reminders(d);
+
+  // Regroupement par heure pleine
+  const rows = {};
+  for (let h = 7; h <= 23; h++) rows[h] = [];
+  evts.forEach(e => {
+    const h = Math.floor(toMin(e.s)/60);
+    const icon = e.type==='stage' ? '🛴' : e.type==='cours' ? '🏫' : e.type==='exam' ? '📝' : '📌';
+    if (rows[h]) rows[h].push({ cls: e.type, time: e.s+'-'+e.e, icon, label: e.t });
+  });
+  revs.forEach(r => {
+    const h = 9; // par défaut à 9h pour la révision
+    rows[h].push({ cls:'review', time:'', icon:'🔁', label:r.label, extraCours: r.coursId, step: r.step });
+  });
+  rems.forEach(r => {
+    const h = Math.floor(toMin(r.time)/60);
+    if (rows[h]) rows[h].push({ cls: r.type, time: r.time+(r.end?'-'+r.end:''), icon: r.icon, label:'' });
+  });
+  // Repas
+  const bf = mealData(d, 'matin');
+  const dn = mealData(d, 'soir');
+  if (bf) rows[7].push({ cls:'meal', time:'07:30', icon:'🍽️', label:`Matin · ${bf.name}` });
+  if (dn) rows[19].push({ cls:'meal', time:'19:00', icon:'🍽️', label:`Soir · ${dn.name}` });
+
+  let h = `<div class="timeline"><div class="tlhead"><b>${fmtDateLong(d)}</b><span class="muted">07:30 → 23:30</span></div>`;
+  for (let hr = 7; hr <= 23; hr++) {
+    const items = rows[hr];
+    h += `<div class="hour"><div class="hourlabel">${String(hr).padStart(2,'0')}:00</div><div class="hourslots">`;
+    if (items.length === 0) h += `<div style="height:1px"></div>`;
+    items.forEach(it => {
+      const bg = it.cls==='stage'||it.cls==='scooter' ? 'background:#dcf5e6'
+               : it.cls==='cours' ? 'background:#e3e6ff'
+               : it.cls==='exam' ? 'background:#ffefd6'
+               : it.cls==='review'||it.cls==='train' ? 'background:#f0e5fb'
+               : it.cls==='meal' ? 'background:#fff0db' : '';
+      h += `<div class="slot" style="${bg}">`;
+      if (it.time) h += `<span class="slotTime">${esc(it.time)}</span>`;
+      h += `<span class="slotIcon">${it.icon}</span>`;
+      if (it.label) h += `<span>${esc(it.label)}</span>`;
+      if (it.extraCours) h += `<button class="btn small" style="margin-left:auto" onclick="validateReview('${it.extraCours}')">Valider</button>`;
+      h += `</div>`;
+    });
+    h += `</div></div>`;
+  }
+  h += `</div>`;
+  // Bouton ajouter une révision
+  h += `<div class="card" style="margin-top:12px"><h3>+ Ajouter une révision au planning</h3><div class="row">
+    <div class="field sm"><label>Début</label><input id="ev-s" type="time" value="09:00"></div>
+    <div class="field sm"><label>Fin</label><input id="ev-e" type="time" value="10:00"></div>
+    <div class="field"><label>Intitulé</label><input id="ev-t" placeholder="Ex. Révision bilan épaule"></div>
+    <button class="btn primary" onclick="addExtraEvent('${d}')">Ajouter</button>
+  </div></div>`;
+  // Liste des extra events du jour
+  const ex = state.extraEvents.filter(e => e.d === d);
+  if (ex.length) {
+    h += `<div class="card"><h3>Révisions ajoutées</h3><div class="list">`;
+    ex.forEach(e => h += `<div class="item"><div class="itemhead"><div><b>${e.s}–${e.e}</b> · ${esc(e.t)}</div><button class="btn small danger" onclick="delExtraEvent('${e.id}')">Supprimer</button></div></div>`);
+    h += `</div></div>`;
+  }
+  return h;
+}
+function addExtraEvent(d){
+  const s = $('#ev-s').value, e = $('#ev-e').value, t = $('#ev-t').value.trim();
+  if (!s || !e || !t || toMin(e) <= toMin(s)) return toast('Vérifie les infos.');
+  state.extraEvents.push({ id:'ev-'+Date.now(), d, s, e, t, type:'review' });
+  save(); journee();
+}
+function delExtraEvent(id){ state.extraEvents = state.extraEvents.filter(x=>x.id!==id); save(); journee(); }
+
+// ============================================================
+// VUE COURS + MÉTHODE DES J
+// ============================================================
 function cours(){
-let cs=all().filter(x=>x.type==='cours'),h='<h2>Cours & méthode des J</h2><div class="hint">Pour chaque cours, tu peux nommer les bilans vus, les classer dans tes catégories et noter ton niveau de maîtrise. Une révision apparaît uniquement après validation de la précédente : J+1 → J+3 → J+5 → J+14.</div><div class="list">';
-cs.forEach((c,i)=>{let id=courseId(c,i),v=state.reviews[id]||{next:0},topics=state.courseTopics[id]||[],cat=state.courseMastery[id]?.cat||'',master=state.courseMastery[id]?.mastery??0;h+=`<div class="item"><div class="itemhead"><div><span class="tag" style="background:${catColor(cat)}22;color:${catColor(cat)}">${esc(categoryPath(cat).map(x=>x.name).join(' › ')||'Cours')}</span><h3 style="margin:3px 0">${esc(courseName(c,i))}</h3><div class="muted">${fmt(c.d)} · ${c.s}–${c.e}</div></div><div><button class="btn small" onclick="renameCourse('${id}')">Nommer</button></div></div>
-<div class="row"><div class="field"><label>Catégorie</label><select onchange="setCourseCat('${id}',this.value)">${categorySelect().replace(`value="${cat}"`,`value="${cat}" selected`)}</select></div><div class="field small"><label>Maîtrise globale</label><input type="range" min="0" max="100" value="${master}" oninput="setMaster('${id}',this.value)"><div class="muted"><span id="m-${id}">${master}%</span></div></div></div>
-<div style="margin-top:9px"><label>Bilans / notions vus dans ce cours</label><div class="row"><input id="topic-${id}" placeholder="Ex. bilan épaule, testing coiffe..." onkeydown="if(event.key==='Enter')addTopic('${id}')"><button class="btn" onclick="addTopic('${id}')">Ajouter</button></div><div style="margin-top:7px">${topics.map((t,j)=>`<span class="tag" style="background:#eef0f4;color:#444">${esc(t)} <button style="border:0;background:none;cursor:pointer" onclick="delTopic('${id}',${j})">×</button></span>`).join('')}</div></div>
-<div style="margin-top:10px"><div class="muted">J progressif : ${v.next<4?`prochaine étape J+${[1,3,5,14][v.next]}`:'cycle terminé ✓'}</div><button class="btn primary" style="margin-top:6px" onclick="validateReview('${id}')">${v.next<4?'Valider cette révision':'Cycle terminé'}</button></div></div>`});
-h+='</div>';document.getElementById('tab-cours').innerHTML=h}
-function catColor(id){return state.categories.find(c=>c.id===id)?.color||'var(--accent)'}
-function renameCourse(id){let n=prompt('Nom du cours :',state.courseNames[id]||'');if(n!==null){state.courseNames[id]=n;save();cours()}}
-function setCourseCat(id,v){state.courseMastery[id]=Object.assign({},state.courseMastery[id],{cat:v});save()}
-function setMaster(id,v){state.courseMastery[id]=Object.assign({},state.courseMastery[id],{mastery:+v});let el=document.getElementById('m-'+id);if(el)el.textContent=v+'%';save()}
-function addTopic(id){let el=document.getElementById('topic-'+id);let v=el.value.trim();if(!v)return;(state.courseTopics[id]??=[]).push(v);save();cours()}
-function delTopic(id,j){state.courseTopics[id].splice(j,1);save();cours()}
-function validateReview(id){let v=state.reviews[id]||{next:0};if(v.next<4)v.next++;state.reviews[id]=v;save();cours()}
+  const list = FIXED.filter(x=>x.type==='cours');
+  let h = `<h2>Cours & méthode des J</h2>
+  <div class="hint">Chaque cours suit J+1 → J+3 → J+5 → J+14. Une révision n'apparaît que si la précédente est validée. Lie chaque cours à une feuille de ta catégorie pour incrémenter son compteur automatiquement à chaque révision.</div>`;
 
+  list.forEach(c => {
+    const r = state.reviews[c.id] || { next: 0 };
+    const name = state.courseNames[c.id] || '';
+    const linkId = state.courseLinks[c.id] || '';
+    const linkCat = linkId ? getCat(linkId) : null;
+    const linkPath = linkCat ? categoryPath(linkId).map(x=>x.name).join(' › ') : 'Non liée';
+    const linkColor = linkCat ? linkCat.color : '#9ca3af';
+
+    h += `<div class="card">
+      <div class="itemhead">
+        <div>
+          <span class="tag" style="background:${linkColor}22;color:${linkColor}">${esc(linkPath)}</span>
+          <b style="display:block;margin-top:4px">${esc(name || 'Cours du '+fmtDate(c.d))}</b>
+          <div class="muted">${fmtDate(c.d)} · ${c.s}–${c.e}</div>
+        </div>
+        <button class="btn small" onclick="renameCours('${c.id}')">✏️</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="field">
+          <label>Catégorie liée (feuille)</label>
+          <select onchange="linkCours('${c.id}', this.value)">
+            <option value="">— Aucune —</option>
+            ${leavesSelect(linkId)}
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <div class="muted" style="margin-bottom:4px">Progression : ${r.next}/4 étapes</div>
+        <div class="progress"><div style="width:${(r.next/4)*100}%"></div></div>
+        <div style="margin-top:8px">
+          ${r.next < 4
+            ? `<button class="btn primary" onclick="validateReview('${c.id}')">Valider l'étape J+${J_OFFSETS[r.next]}</button>`
+            : `<span class="tag" style="background:#dcf5e6;color:#056c3f">✅ Cycle terminé (4 révisions)</span> <button class="btn small" onclick="resetReview('${c.id}')">↺ Recommencer</button>`}
+        </div>
+      </div>
+    </div>`;
+  });
+  $('#tab-cours').innerHTML = h;
+}
+function leavesSelect(selected){
+  const leaves = state.categories.filter(c => isLeaf(c.id));
+  return leaves.map(l => {
+    const path = categoryPath(l.id).map(x=>x.name).join(' › ');
+    return `<option value="${l.id}" ${l.id===selected?'selected':''}>${esc(path)}</option>`;
+  }).join('');
+}
+function renameCours(id){
+  const n = prompt('Nom du cours :', state.courseNames[id]||'');
+  if (n !== null) { state.courseNames[id] = n; save(); cours(); }
+}
+function linkCours(id, leafId){ state.courseLinks[id] = leafId || ''; save(); cours(); }
+function validateReview(coursId){
+  const r = state.reviews[coursId] || { next: 0 };
+  if (r.next >= 4) return;
+  r.next += 1;
+  state.reviews[coursId] = r;
+  // Incrémente la feuille liée
+  const leafId = state.courseLinks[coursId];
+  if (leafId) {
+    const leaf = getCat(leafId);
+    if (leaf) {
+      leaf.reviewCount = (leaf.reviewCount || 0) + 1;
+      leaf.lastModified = Date.now();
+    }
+  }
+  saveCat(); save();
+  toast('Révision validée ✓');
+  if ($('#tab-cours').classList.contains('active')) cours();
+  if ($('#tab-journee').classList.contains('active')) journee();
+}
+function resetReview(id){
+  if (!confirm('Recommencer le cycle J de ce cours ?')) return;
+  state.reviews[id] = { next: 0 };
+  save(); cours();
+}
+
+// ============================================================
+// VUE STAGE
+// ============================================================
 function stage(){
-let fixedM=fixed.filter(x=>x.type==='stage').reduce((a,x)=>a+mins(x.s,x.e),0),extraM=state.extra.filter(x=>x.type==='stage').reduce((a,x)=>a+mins(x.s,x.e),0),total=INITIAL_DONE_STAGE_MIN+fixedM+extraM,remaining=Math.max(0,12000-total);
-let h=`<h2>Stage éduc</h2><div class="stats"><div class="stat"><div class="muted">Déjà effectué avant l'appli</div><div class="num">${hh(INITIAL_DONE_STAGE_MIN)}</div></div><div class="stat"><div class="muted">Fixe prévu dans l'appli</div><div class="num">${hh(fixedM)}</div></div><div class="stat"><div class="muted">Ajouté par toi</div><div class="num">${hh(extraM)}</div></div><div class="stat"><div class="muted">Total vers 200 h</div><div class="num">${hh(total)}</div><div class="progress"><div style="width:${Math.min(100,total/120)}%"></div></div><div class="muted" style="margin-top:5px">${remaining?hh(remaining)+' restantes':'Objectif atteint ✓'}</div></div></div>
-<div class="card" style="margin-top:15px"><h3>Ajouter une journée</h3><div class="row"><div class="field"><label>Date</label><input id="sd" type="date" min="${START}" max="${END}"></div><div class="field small"><label>Début</label><input id="ss" type="time" value="08:15"></div><div class="field small"><label>Fin</label><input id="se" type="time" value="15:45"></div><button class="btn primary" onclick="addStage()">Ajouter</button></div></div>
-<div class="list">${state.extra.filter(x=>x.type==='stage').map((x,i)=>`<div class="item"><div><b>${fmt(x.d)}</b> · ${x.s}–${x.e} · ${hh(mins(x.s,x.e))}</div><button class="btn small danger" onclick="delStage(${state.extra.indexOf(x)})">Supprimer</button></div>`).join('')}</div>`;
-document.getElementById('tab-stage').innerHTML=h}
-function addStage(){let d=sd.value,s=ss.value,e=se.value;if(!d||!s||!e||mins(s,e)<=0)return alert('Vérifie les informations.');state.extra.push({d,s,e,t:'Stage éduc',type:'stage',lock:false});save();stage()}
-function delStage(i){state.extra.splice(i,1);save();stage()}
+  const fixedStageMin = FIXED.filter(x=>x.type==='stage').reduce((a,x)=>a + (toMin(x.e)-toMin(x.s)), 0);
+  const extraStageMin = state.stageExtra.reduce((a,x)=>a + (toMin(x.e)-toMin(x.s)), 0);
+  const initial = state.settings.initialStageMin;
+  const total = initial + fixedStageMin + extraStageMin;
+  const target = 200*60;
+  const remaining = Math.max(0, target - total);
 
+  let h = `<h2>Stage éduc</h2>
+  <div class="stats">
+    <div class="stat"><div class="muted">Déjà effectué (avant l'app)</div><div class="num">${fmtMin(initial)}</div></div>
+    <div class="stat"><div class="muted">Stage fixe planifié</div><div class="num">${fmtMin(fixedStageMin)}</div></div>
+    <div class="stat"><div class="muted">Ajouté par toi</div><div class="num">${fmtMin(extraStageMin)}</div></div>
+    <div class="stat"><div class="muted">Total vers 200 h</div><div class="num">${fmtMin(total)}</div>
+      <div class="progress"><div style="width:${Math.min(100, total/120)}%"></div></div>
+      <div class="muted" style="margin-top:4px">${remaining ? fmtMin(remaining)+' restantes' : '✅ Objectif atteint'}</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px"><h3>Ajouter une journée de stage</h3>
+    <div class="row">
+      <div class="field"><label>Date</label><input id="st-d" type="date" min="${START}" max="${END}"></div>
+      <div class="field sm"><label>Début</label><input id="st-s" type="time" value="08:15"></div>
+      <div class="field sm"><label>Fin</label><input id="st-e" type="time" value="15:45"></div>
+      <button class="btn primary" onclick="addStage()">Ajouter</button>
+    </div>
+  </div>
+
+  <div class="card"><h3>Journées ajoutées (${state.stageExtra.length})</h3>
+    <div class="list">
+      ${state.stageExtra.length === 0 ? '<div class="muted">Aucune journée ajoutée.</div>' : ''}
+      ${state.stageExtra.map(s => `<div class="item"><div class="itemhead">
+        <div><b>${fmtDate(s.date)}</b> · ${s.s}–${s.e} · ${fmtMin(toMin(s.e)-toMin(s.s))}</div>
+        <button class="btn small danger" onclick="delStage('${s.id}')">Supprimer</button>
+      </div></div>`).join('')}
+    </div>
+  </div>`;
+  $('#tab-stage').innerHTML = h;
+}
+function addStage(){
+  const d = $('#st-d').value, s = $('#st-s').value, e = $('#st-e').value;
+  if (!d || !s || !e || toMin(e) <= toMin(s)) return toast('Vérifie les infos.');
+  state.stageExtra.push({ id:'stx-'+Date.now(), date:d, s, e });
+  save(); stage();
+}
+function delStage(id){ state.stageExtra = state.stageExtra.filter(x=>x.id!==id); save(); stage(); }
+
+// ============================================================
+// VUE CATÉGORIES (arbre infini)
+// ============================================================
 function categories(){
-let h=`<h2>Catégories / sous-catégories</h2><div class="hint">Tu peux créer autant de niveaux que tu veux, pour Cours, Examen final, Mémoire ou n'importe quelle nouvelle catégorie. Chaque catégorie a sa couleur.</div><div class="card" style="margin-top:14px"><div class="row"><div class="field"><label>Nom</label><input id="cn" placeholder="Ex. Épaule"></div><div class="field small"><label>Type</label><select id="ct"><option value="cours">Cours</option><option value="exam">Examen final</option><option value="memoire">Mémoire</option><option value="custom">Autre</option></select></div><div class="field"><label>Parent</label><select id="cp">${categorySelect()}</select></div><div class="field small"><label>Couleur</label><input id="cc" class="color" type="color" value="#6366f1"></div><button class="btn primary" onclick="addCategory()">Créer</button></div></div><div class="list">`;
-state.categories.filter(c=>!c.parent).forEach(c=>h+=categoryTree(c));h+='</div>';document.getElementById('tab-categories').innerHTML=h}
-function categoryTree(c){
-let children=state.categories.filter(x=>x.parent===c.id),h=`<div class="item" style="border-left:5px solid ${c.color}"><div class="itemhead"><div><span class="tag" style="background:${c.color}22;color:${c.color}">${esc(c.type)}</span><b>${esc(c.name)}</b></div><div><button class="btn small" onclick="addChild('${c.id}')">+ sous-catégorie</button> <button class="btn small danger" onclick="delCategory('${c.id}')">Supprimer</button></div></div>`;
-if(children.length)h+='<div class="tree">'+children.map(categoryTree).join('')+'</div>';return h+'</div>'}
-function addCategory(){let name=cn.value.trim();if(!name)return;state.categories.push({id:'cat-'+Date.now()+Math.random().toString(16).slice(2),name,type:ct.value,color:cc.value,parent:cp.value||null});save();categories()}
-function addChild(parent){let name=prompt('Nom de la sous-catégorie :');if(!name)return;let c=state.categories.find(x=>x.id===parent);state.categories.push({id:'cat-'+Date.now()+Math.random().toString(16).slice(2),name,type:c.type,color:c.color,parent});save();categories()}
-function delCategory(id){if(!confirm('Supprimer cette catégorie et ses sous-catégories ?'))return;let gone=new Set([id]);let changed=true;while(changed){changed=false;state.categories.forEach(c=>{if(c.parent&&gone.has(c.parent)&&!gone.has(c.id)){gone.add(c.id);changed=true}})}state.categories=state.categories.filter(c=>!gone.has(c.id));save();categories()}
+  const roots = state.categories.filter(c => !c.parent);
+  const scale = state.settings.masteryScale;
 
-function tasksTab(type){
-let key=type==='exam'?'examTasks':'memoireTasks', title=type==='exam'?'Examen final':'Mémoire',h=`<h2>${title}</h2><div class="card"><div class="row"><div class="field"><label>Nouvelle tâche</label><input id="tn" placeholder="Ajouter une compétence ou tâche"></div><div class="field"><label>Catégorie</label><select id="tc">${categorySelect(type)}</select></div><button class="btn primary" onclick="addTask('${key}')">Ajouter</button></div></div><div class="list">`;
-state[key].forEach((t,i)=>{let c=state.categories.find(x=>x.id===t.cat);h+=`<div class="item" style="border-left:5px solid ${c?.color||'var(--accent)'}"><div class="checkbox"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${key}',${i},this.checked)"><span>${esc(t.name)}</span></div><div class="muted">${esc(categoryPath(t.cat).map(x=>x.name).join(' › '))}</div><button class="btn small danger" onclick="deleteTask('${key}',${i})">Supprimer</button></div>`});h+='</div>';document.getElementById('tab-'+type).innerHTML=h}
-function exam(){tasksTab('exam')}
-function memoire(){tasksTab('memoire')}
-function addTask(key){let name=tn.value.trim();if(!name)return;state[key].push({id:key+Date.now(),cat:tc.value||null,name,done:false});save();tasksTab(key==='examTasks'?'exam':'memoire')}
-function toggleTask(key,i,v){state[key][i].done=v;save()}
-function deleteTask(key,i){state[key].splice(i,1);save();tasksTab(key==='examTasks'?'exam':'memoire')}
+  let h = `<h2>Catégories & sous-catégories</h2>
+  <div class="hint">Crée autant de niveaux que tu veux. Chaque nœud peut avoir sa couleur, ses notes, sa maîtrise (feuille éditable, parent = min des enfants quand tous remplis) et son compteur de révisions (objectif ${MAX_REVIEWS}).</div>
 
-function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='objectif-kine-donnees.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();location.reload()}catch(x){alert('Fichier invalide')}};r.readAsText(f)}
+  <div class="card"><h3>Nouvelle catégorie racine</h3>
+    <div class="row">
+      <div class="field"><label>Nom</label><input id="cat-n" placeholder="Ex. Biomécanique"></div>
+      <div class="field sm"><label>Type</label>
+        <select id="cat-t">
+          <option value="cours">Cours</option>
+          <option value="exam">Examen final</option>
+          <option value="memoire">Mémoire</option>
+          <option value="custom">Autre</option>
+        </select>
+      </div>
+      <div class="field sm"><label>Couleur</label><input id="cat-c" type="color" value="#6366f1" style="height:42px;padding:3px"></div>
+      <button class="btn primary" onclick="addRootCategory()">Créer</button>
+    </div>
+  </div>
 
-navInit();base();tab('agenda');
+  <div class="list">${roots.map(r => treeHTML(r, scale)).join('')}</div>
+
+  <div class="card" style="margin-top:16px"><h3>📈 Voir mon évolution</h3>
+    ${evolutionHTML()}
+  </div>`;
+
+  $('#tab-categories').innerHTML = h;
+}
+function treeHTML(cat, scale){
+  const ch = childrenOf(cat.id);
+  const leaf = ch.length === 0;
+  const m = computeMastery(cat.id);
+  const r = computeReview(cat.id);
+  const pctM = Math.min(100, (m / scale) * 100);
+  const pctR = Math.min(100, (r / MAX_REVIEWS) * 100);
+  const full = r >= MAX_REVIEWS;
+  const badgeClass = full ? 'badge8 full' : 'badge8';
+
+  let body = '';
+  if (leaf) {
+    body += `<div class="mbar">
+      <span class="muted" style="font-size:12px;min-width:72px">Maîtrise</span>
+      <input type="range" min="0" max="${scale}" step="1" value="${m}" oninput="setLeafMastery('${cat.id}', this.value)">
+      <span class="mval">${m}/${scale}</span>
+    </div>`;
+    body += `<div class="mbar">
+      <span class="muted" style="font-size:12px;min-width:72px">Révisions</span>
+      <div class="progress" style="flex:1"><div style="width:${pctR}%"></div></div>
+      <span class="mval">${r}/${MAX_REVIEWS}</span>
+      <button class="btn small" onclick="incReview('${cat.id}', -1)" title="-1">−</button>
+      <button class="btn small" onclick="incReview('${cat.id}', 1)" title="+1">+</button>
+    </div>`;
+  } else {
+    body += `<div class="muted" style="font-size:12px">Maîtrise auto : <b>${m}/${scale}</b> ${m===0?'(parents se remplissent quand tous les enfants sont remplis)':''}</div>`;
+    body += `<div class="muted" style="font-size:12px">Révisions auto : <b>${r}/${MAX_REVIEWS}</b> (min des enfants)</div>`;
+    body += `<div class="progress" style="margin-top:4px"><div style="width:${pctR}%"></div></div>`;
+  }
+  body += `<div style="margin-top:9px">
+    <label style="margin-bottom:4px">Notes / remarques</label>
+    <textarea placeholder="Notes personnelles…" onchange="setCatNotes('${cat.id}', this.value)">${esc(cat.notes||'')}</textarea>
+  </div>`;
+  body += `<div class="muted" style="font-size:11.5px;margin-top:6px">🕒 Modifié le ${cat.lastModified ? new Date(cat.lastModified).toLocaleString('fr-BE',{dateStyle:'short',timeStyle:'short'}) : '—'}</div>`;
+  body += `<div class="row" style="margin-top:9px">
+    <div class="field sm"><label>Couleur</label><input type="color" value="${cat.color}" onchange="setCatColor('${cat.id}', this.value)" style="height:36px;padding:3px"></div>
+    <button class="btn small" onclick="addChildCategory('${cat.id}')">+ Sous-catégorie</button>
+    <button class="btn small danger" onclick="delCategory('${cat.id}')">🗑️ Supprimer</button>
+  </div>`;
+
+  let out = `<details class="node">
+    <summary>
+      <span class="nodename"><span class="dot" style="background:${cat.color}"></span><span>${esc(cat.name)}</span></span>
+      <span style="display:flex;gap:6px;align-items:center">
+        <span class="tag" style="background:${cat.color}22;color:${cat.color}">${m}/${scale}</span>
+        <span class="${badgeClass}">${r}/${MAX_REVIEWS}🔁</span>
+      </span>
+    </summary>
+    <div class="nodebody">${body}
+      ${ch.length ? `<div class="tree">${ch.map(c => treeHTML(c, scale)).join('')}</div>` : ''}
+    </div>
+  </details>`;
+  return out;
+}
+function addRootCategory(){
+  const n = $('#cat-n').value.trim(); if (!n) return;
+  state.categories.push({ id:'cat-'+Date.now(), name:n, type:$('#cat-t').value, color:$('#cat-c').value, parent:null, notes:'', mastery:0, reviewCount:0, lastModified:Date.now() });
+  save(); categories();
+}
+function addChildCategory(parentId){
+  const n = prompt('Nom de la sous-catégorie :'); if (!n) return;
+  const parent = getCat(parentId);
+  state.categories.push({ id:'cat-'+Date.now(), name:n, type:parent.type, color:parent.color, parent:parentId, notes:'', mastery:0, reviewCount:0, lastModified:Date.now() });
+  saveCat(); categories();
+}
+function delCategory(id){
+  if (!confirm('Supprimer cette catégorie et toutes ses sous-catégories ?')) return;
+  const toDel = new Set([id]);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    state.categories.forEach(c => {
+      if (c.parent && toDel.has(c.parent) && !toDel.has(c.id)) { toDel.add(c.id); changed = true; }
+    });
+  }
+  state.categories = state.categories.filter(c => !toDel.has(c.id));
+  saveCat(); categories();
+}
+function setLeafMastery(id, v){
+  const c = getCat(id); if (!c) return;
+  c.mastery = +v; c.lastModified = Date.now();
+  saveCat();
+  // maj immédiate de l'affichage sans tout rerendre
+  const scale = state.settings.masteryScale;
+  const node = document.querySelector(`details.node`); // trop brutal — on rerendre
+  categories();
+}
+function incReview(id, delta){
+  const c = getCat(id); if (!c || !isLeaf(id)) return;
+  c.reviewCount = Math.max(0, (c.reviewCount || 0) + delta);
+  c.lastModified = Date.now();
+  saveCat(); categories();
+}
+function setCatNotes(id, v){ const c = getCat(id); if (!c) return; c.notes = v; c.lastModified = Date.now(); saveCat(); }
+function setCatColor(id, v){ const c = getCat(id); if (!c) return; c.color = v; c.lastModified = Date.now(); saveCat(); categories(); }
+
+// ============================================================
+// ÉVOLUTION
+// ============================================================
+function evolutionHTML(){
+  const dates = Object.keys(state.history).sort();
+  if (dates.length < 2) {
+    return `<div class="muted">Pas encore assez d'historique. Reviens après quelques jours de modifications !</div>`;
+  }
+  const dA = dates[0], dB = dates[dates.length-1];
+  const sA = state.history[dA] || {}, sB = state.history[dB] || {};
+  const allLeaves = state.categories.filter(c => isLeaf(c.id));
+  let rows = '';
+  allLeaves.forEach(l => {
+    const a = sA[l.id] || {m:0,r:0}, b = sB[l.id] || {m:0,r:0};
+    const dm = b.m - a.m, dr = b.r - a.r;
+    if (dm === 0 && dr === 0) return;
+    const path = categoryPath(l.id).map(x=>x.name).join(' › ');
+    rows += `<div class="item"><div class="itemhead"><div><b>${esc(path)}</b></div>
+      <div style="text-align:right;font-size:12px">
+        <div>Maîtrise : ${a.m} → ${b.m} <b style="color:${dm>0?'var(--ok)':dm<0?'var(--danger)':'var(--muted)'}">${dm>0?'+':''}${dm}</b></div>
+        <div>Révisions : ${a.r} → ${b.r} <b style="color:${dr>0?'var(--ok)':dr<0?'var(--danger)':'var(--muted)'}">${dr>0?'+':''}${dr}</b></div>
+      </div></div></div>`;
+  });
+  return `<div class="muted" style="margin-bottom:8px">Comparaison entre <b>${fmtDate(dA)}</b> et <b>${fmtDate(dB)}</b> :</div>
+  <div class="list">${rows || '<div class="muted">Aucun changement sur cette période.</div>'}</div>`;
+}
+
+// ============================================================
+// QCM
+// ============================================================
+function qcm(){
+  const q = state.qcm || {};
+  const total = Object.values(q).reduce((a,n)=>a+n, 0);
+  let h = `<h2>QCM anatomie</h2>
+  <div class="card">
+    <div class="hint">Objectif : <b>100 QCM/jour</b>. Saisis ton total journalier. Le bouton <b>Synchroniser</b> tente de lire les données de <a href="https://jadejade19.github.io/dernierjade/" target="_blank" rel="noopener">dernierjade ↗</a> depuis <code>localStorage</code> — cela fonctionne si les deux applis sont hébergées sous le <b>même domaine</b> <code>jadejade19.github.io</code>.</div>
+    <div class="row">
+      <div class="field sm"><label>Date</label><input id="q-d" type="date" min="${START}" max="${END}" value="${currentDay}"></div>
+      <div class="field sm"><label>QCM faits</label><input id="q-n" type="number" min="0" max="999" value="0"></div>
+      <button class="btn primary" onclick="saveQcm()">Enregistrer</button>
+      <button class="btn" onclick="syncQcm()">🔄 Synchroniser dernierjade</button>
+    </div>
+    <div class="muted" style="margin-top:10px">Total : <b>${total}</b> QCM cumulés</div>
+  </div>
+  <div class="list">`;
+  allDates().forEach(d => {
+    const n = q[d] ?? 0;
+    if (n === 0 && d !== currentDay) return;
+    const pct = Math.min(100, n);
+    const status = n >= 100 ? '<span style="color:var(--ok);font-weight:700">✓</span>' : `<span style="color:var(--warn)">${100-n} restants</span>`;
+    h += `<div class="item">
+      <div class="itemhead"><div><b>${fmtDate(d)}</b><div class="muted">${n}/100 QCM</div></div>${status}</div>
+      <div class="progress"><div style="width:${pct}%"></div></div>
+    </div>`;
+  });
+  h += `</div>`;
+  $('#tab-qcm').innerHTML = h;
+}
+function saveQcm(){
+  const d = $('#q-d').value, n = Math.max(0, Math.min(999, Number($('#q-n').value)||0));
+  if (!d) return;
+  state.qcm[d] = n; save(); qcm();
+  toast('QCM enregistrés ✓');
+}
+function syncQcm(){
+  // Essaie de lire depuis localStorage (fonctionne uniquement si même domaine)
+  const found = {};
+  const patterns = [/qcm/i, /anat/i, /dernierjade/i, /revision/i, /revisions/i, /daily/i];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key === STORAGE) continue;
+    if (!patterns.some(p => p.test(key))) continue;
+    try {
+      const raw = localStorage.getItem(key);
+      const val = JSON.parse(raw);
+      extractDatesCounts(val, found);
+    } catch(e){}
+  }
+  const keys = Object.keys(found);
+  if (!keys.length) {
+    return toast('Rien trouvé — saisie manuelle nécessaire.');
+  }
+  let n = 0;
+  keys.forEach(d => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { state.qcm[d] = found[d]; n++; }
+  });
+  save(); qcm();
+  toast(n + ' jour(s) synchronisés ✓');
+}
+function extractDatesCounts(obj, found, depth=0){
+  if (depth > 4 || !obj || typeof obj !== 'object') return;
+  if (Array.isArray(obj)) {
+    obj.forEach(o => extractDatesCounts(o, found, depth+1));
+    return;
+  }
+  // objet date → count
+  for (const k in obj) {
+    if (/^\d{4}-\d{2}-\d{2}/.test(k)) {
+      const v = obj[k];
+      if (typeof v === 'number') found[k.slice(0,10)] = (found[k.slice(0,10)]||0) + v;
+      else if (typeof v === 'object' && typeof v.count === 'number') found[k.slice(0,10)] = v.count;
+      else if (typeof v === 'object' && typeof v.total === 'number') found[k.slice(0,10)] = v.total;
+    } else {
+      extractDatesCounts(obj[k], found, depth+1);
+    }
+  }
+}
+
+// ============================================================
+// REPAS
+// ============================================================
+function repas(){
+  let h = `<h2>Repas</h2>
+  <div class="card">
+    <b>Budget ~22 €/semaine</b> pour les 14 repas (matin + soir) — bien sous les 50 €/sem. Les prix sont indicatifs.
+    <div class="muted" style="margin-top:6px">Pas de viande sauf jambon, saucisson, poulet, bœuf hamburger · pas de poisson · pas de wrap pois chiches.</div>
+  </div>
+  <div class="card"><h3>🥣 Matins (7 options)</h3><div class="list">
+    ${MEALS.matin.map(m => `<div class="item"><div class="itemhead"><div><b>${esc(m.name)}</b><div class="muted">${esc(m.desc)}</div></div><b>${m.price.toFixed(2)} €</b></div></div>`).join('')}
+  </div></div>
+  <div class="card"><h3>🍽️ Soirs (7 options)</h3><div class="list">
+    ${MEALS.soir.map(m => `<div class="item"><div class="itemhead"><div><b>${esc(m.name)}</b><div class="muted">${esc(m.desc)}</div></div><b>${m.price.toFixed(2)} €</b></div></div>`).join('')}
+  </div></div>
+  <div class="card"><h3>🛒 Plan par jour (modifiable)</h3>
+  <div class="hint">Clique pour changer le repas du jour. Les repas sont aussi visibles dans la timeline de chaque journée.</div>
+  <div class="list">`;
+  allDates().forEach(d => {
+    const mat = mealData(d, 'matin'), soi = mealData(d, 'soir');
+    if (!mat || !soi) return;
+    h += `<div class="item">
+      <div class="itemhead"><div><b>${fmtDate(d)}</b></div></div>
+      <div class="row" style="margin-top:6px">
+        <div class="field sm"><label>Matin</label>
+          <select onchange="setMeal('${d}','matin',this.value)">
+            ${MEALS.matin.map(m => `<option value="${m.id}" ${m.id===mat.id?'selected':''}>${esc(m.name)} — ${m.price.toFixed(2)}€</option>`).join('')}
+          </select>
+        </div>
+        <div class="field sm"><label>Soir</label>
+          <select onchange="setMeal('${d}','soir',this.value)">
+            ${MEALS.soir.map(m => `<option value="${m.id}" ${m.id===soi.id?'selected':''}>${esc(m.name)} — ${m.price.toFixed(2)}€</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    </div>`;
+  });
+  h += `</div></div>`;
+  $('#tab-repas').innerHTML = h;
+}
+function setMeal(d, slot, id){
+  if (!state.mealChoices[d]) state.mealChoices[d] = {};
+  state.mealChoices[d][slot] = id;
+  save(); repas();
+}
+
+// ============================================================
+// RÉGLAGES
+// ============================================================
+function reglages(){
+  let h = `<h2>Réglages</h2>
+  <div class="card"><h3>Échelle de maîtrise</h3>
+    <div class="row">
+      <div class="field"><label>Sur combien ?</label>
+        <select onchange="setScale(this.value)">
+          <option value="10" ${state.settings.masteryScale===10?'selected':''}>Sur 10</option>
+          <option value="20" ${state.settings.masteryScale===20?'selected':''}>Sur 20</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="card"><h3>Heures de stage déjà effectuées</h3>
+    <div class="row">
+      <div class="field"><label>Minutes</label>
+        <input id="st-ini" type="number" min="0" value="${state.settings.initialStageMin}">
+      </div>
+      <button class="btn primary" onclick="setInitialStage()">Enregistrer</button>
+    </div>
+    <div class="muted" style="margin-top:6px">Par défaut : 2150 min = 35h50 (3× 7h15 + 2× 3h55 + 1× 6h15)</div>
+  </div>
+  <div class="card"><h3>Données</h3>
+    <div class="row">
+      <button class="btn" onclick="exportData()">⬇️ Exporter JSON</button>
+      <button class="btn" onclick="document.getElementById('importFile').click()">⬆️ Importer JSON</button>
+      <button class="btn danger" onclick="resetAll()">🗑️ Réinitialiser</button>
+    </div>
+  </div>
+  <div class="card"><h3>À propos</h3>
+    <div class="muted">Les données sont stockées localement dans ton navigateur (localStorage). Exporte régulièrement pour ne rien perdre !</div>
+  </div>`;
+  $('#tab-reglages').innerHTML = h;
+}
+function setScale(v){ state.settings.masteryScale = +v; save(); toast('Échelle mise à jour'); }
+function setInitialStage(){
+  const v = Math.max(0, Number($('#st-ini').value)||0);
+  state.settings.initialStageMin = v; save(); toast('Mis à jour');
+}
+function resetAll(){
+  if (!confirm('Effacer TOUTES les données ? (catégories, révisions, stages ajoutés, QCM…)')) return;
+  if (!confirm('Vraiment sûr(e) ? Exporte d\'abord !')) return;
+  localStorage.removeItem(STORAGE);
+  state = defaultState();
+  save();
+  tab('journee');
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `objectif-kine-${todayStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importData(e){
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      state = JSON.parse(r.result);
+      save();
+      toast('Importé ✓');
+      tab('journee');
+    } catch(x){ alert('Fichier invalide'); }
+  };
+  r.readAsText(f);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+navInit();
+tabsInit();
+tab('journee');
 </script>
 </body>
 </html>
